@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Is Italy sinking? A national vertical-land-motion screen from open GNSS and InSAR"
+abstract: "National vertical land motion from 876 GNSS stations with Gaussian-process interpolation, spatial block cross-validation and an EGMS InSAR screening layer."
+authors:
+  - family-names: Metry
+    given-names: Peter
+repository-code: "https://github.com/petermetry/italy-ground-motion"
+url: "https://petermetry.github.io"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-03
+keywords:
+  - vertical land motion
+  - GNSS
+  - InSAR
+  - EGMS
+  - Gaussian process
+  - Italy
