@@ -1,0 +1,20 @@
+name: italyvlm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - geopandas>=1.0
+  - shapely>=2
+  - pyproj
+  - pyarrow
+  - python-duckdb
+  - rasterio
+  - scikit-learn
+  - matplotlib
+  - pytest
+  - pip
+  - pip:
+      - -e .

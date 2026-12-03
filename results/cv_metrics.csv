@@ -1,0 +1,4 @@
+method,rmse_mm_yr,mae_mm_yr,bias_mm_yr,coverage_2sigma
+Gaussian process,0.923,0.646,0.089,0.956
+IDW,0.912,0.661,0.042,
+Global median,1.127,0.803,0.095,

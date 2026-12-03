@@ -1,0 +1,62 @@
+# Configuration for the Italy ground-motion pipeline.
+
+[data]
+raw_dir = "data/raw"
+midas_url = "https://geodesy.unr.edu/velocities/midas.EU.txt"
+natural_earth_base = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson"
+natural_earth_layers = ["ne_50m_admin_0_countries", "ne_10m_coastline", "ne_10m_railroads",
+                        "ne_10m_populated_places_simple"]
+
+[qa]
+min_duration_yr = 3.0          # MIDAS needs long series; short ones are dominated by seasonal/noise
+max_sigma_up_mm = 1.5          # MIDAS vertical-velocity uncertainty
+min_last_epoch = 2018.0        # station must have data in the last ~8 years
+country_buffer_km = 5.0        # keep coastal / island stations
+neighbours = 8                 # spatial-consistency check
+neighbour_radius_km = 60.0
+outlier_z = 3.0
+# Areas with real but local, transient signals that would bias a regional surface:
+# volcanic deformation, and post-seismic relaxation after the 2016 Amatrice-Norcia sequence
+# (MIDAS is robust to coseismic steps but not to the exponential/log decay that follows).
+transient_zones = [
+  { name = "Campi Flegrei",        kind = "volcanic",    lat = 40.827, lon = 14.139, radius_km = 15 },
+  { name = "Ischia",               kind = "volcanic",    lat = 40.730, lon = 13.897, radius_km = 8 },
+  { name = "Etna",                 kind = "volcanic",    lat = 37.751, lon = 14.993, radius_km = 30 },
+  { name = "Aeolian Is.",          kind = "volcanic",    lat = 38.600, lon = 14.950, radius_km = 40 },
+  { name = "2016 Norcia sequence", kind = "postseismic", lat = 42.830, lon = 13.150, radius_km = 20 },
+]
+
+[interpolation]
+crs = "EPSG:3035"              # ETRS89 / LAEA Europe, metres (also the EGMS grid)
+grid_km = 5.0
+cv_block_km = 75.0             # spatial blocks for cross-validation
+cv_folds = 5
+idw_power = 2.0
+idw_neighbours = 12
+# Gaussian process (= simple kriging with ML-estimated covariance)
+gp_length_scale_km = 80.0
+gp_nu = 1.5
+
+[cities]
+min_population = 50000
+coast_distance_km = 10.0
+horizon_years = 25             # land-motion contribution to relative sea level, 2025-2050
+
+[egms]
+# Layer 2 (optional): EGMS Ortho vertical product, needs a free token from
+# https://egms.land.copernicus.eu (set the environment variable EGMS_TOKEN),
+# or drop the downloaded zip files in data/raw/egms/ yourself.
+product = "L3"
+component = "U"
+period = "2020_2024"
+version = 1
+url = "https://egms.land.copernicus.eu/insar-api/archive/download/{name}?id={token}"
+grid_m = 500                   # aggregation cell for hotspot screening
+hotspot_mm_yr = -5.0
+min_points = 10
+gnss_match_radius_m = 300
+aois = [
+  { name = "Venice lagoon & Po delta", tiles = ["E45N24"] },
+  { name = "Bologna & Ravenna",        tiles = ["E44N23"] },
+  { name = "Naples & Campi Flegrei",   tiles = ["E46N19"] },
+]

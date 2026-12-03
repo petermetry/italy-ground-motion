@@ -1,0 +1,7 @@
+data/raw/
+results/egms/parquet/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.part
+.env

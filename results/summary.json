@@ -1,0 +1,44 @@
+{
+  "stations_total": 876,
+  "stations_used": 542,
+  "status_counts": {
+    "used": 542,
+    "inactive": 118,
+    "short": 99,
+    "uncertain": 99,
+    "transient": 15,
+    "local_outlier": 3
+  },
+  "gp_kernel": "0.785**2 * Matern(length_scale=63.8, nu=1.5) + WhiteKernel(noise_level=0.01)",
+  "cv": [
+    {
+      "method": "Gaussian process",
+      "rmse_mm_yr": 0.9231956853762207,
+      "mae_mm_yr": 0.6459066115407399,
+      "bias_mm_yr": 0.08926339710637761,
+      "coverage_2sigma": 0.955719557195572
+    },
+    {
+      "method": "IDW",
+      "rmse_mm_yr": 0.9123896968477688,
+      "mae_mm_yr": 0.660892728836948,
+      "bias_mm_yr": 0.04229458857955427,
+      "coverage_2sigma": NaN
+    },
+    {
+      "method": "Global median",
+      "rmse_mm_yr": 1.1268086912019561,
+      "mae_mm_yr": 0.8029428044280442,
+      "bias_mm_yr": 0.09450369003690037,
+      "coverage_2sigma": NaN
+    }
+  ],
+  "railways": {
+    "railway_km_total": 11627.532060526613,
+    "railway_km_subsiding_gt1mm": 1173.8766048044113,
+    "railway_km_subsiding_gt2mm": 364.38531403174716
+  },
+  "egms": {
+    "status": "skipped"
+  }
+}
